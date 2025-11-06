@@ -1,0 +1,130 @@
+你现在是一名高级 Python 架构师和 Cursor 项目生成专家。  
+请根据我提供的说明，直接在当前工作区中创建所有文件（包含子文件夹），并写入完整内容。  
+所有代码必须可直接运行，无需手动新建文件或文件夹。  
+
+我正在用 Python 在 Windows 上开发一个项目，名字叫 **AI Kids Companion**。
+这是一个运行在树莓派上的“儿童心理陪伴机器人”，目标人群是 4-10 岁儿童。
+项目后期将支持语音交互（麦克风输入、扬声器输出），但当前阶段没有硬件。
+请帮我生成完整的项目框架和核心逻辑代码，便于我在 Cursor 中继续开发。
+
+---
+
+### ✅ **项目目标**
+
+构建一个能与儿童进行简单多轮对话的机器人，具备以下特征：
+
+* 当前阶段：以文字交互模拟语音功能；
+* 后续阶段：无缝接入语音识别（SST）与语音合成（TTS）；
+* 每个用户的对话需持久保存（带时间戳、user_id、上下文）；
+* 程序启动后常驻运行，可检测“唤醒词”（如“小星星”）；
+* 支持多用户；
+* 代码需清晰、结构化、可维护。
+
+---
+
+### 🧱 **模块设计要求**
+
+请生成以下模块文件（每个文件附完整注释）：
+
+1. **`main.py`**
+
+   * 程序入口；
+   * 模拟实时监听，用户输入唤醒词（如“小星星”）后开始对话；
+   * 在对话模式中与 `dialogue_manager` 交互；
+   * 将用户输入与 AI 回复交给 `data_logger` 保存；
+   * 使用配置文件 `config.json`；
+   * 支持退出命令（如输入“再见”结束会话）；
+   * 在启动时打印提示信息：
+     “🎧 当前处于文本模拟模式（等待硬件接入后自动切换语音交互）”。
+
+2. **`dialogue_manager.py`**
+
+   * 负责对话上下文管理；
+   * 可维护多轮对话（用 JSON 文件持久化用户历史）；
+   * 提供接口：`get_reply(user_id, user_text)`；
+   * 当前阶段使用伪 AI 回复函数（如基于关键词简单回复或调用 API 占位）。
+
+3. **`data_logger.py`**
+
+   * 负责保存日志；
+   * 每次对话保存一条记录：
+
+     ```json
+     {
+       "user_id": "001",
+       "timestamp": "2025-11-04 18:23:00",
+       "user_text": "小星星你好",
+       "ai_reply": "你好呀！我在呢～"
+     }
+     ```
+   * 存入 `data/logs/conversation_YYYYMMDD.json`；
+   * 若文件不存在则自动创建。
+
+4. **`config.json`**
+
+   * 示例配置：
+
+     ```json
+     {
+       "model_api": "openai",
+       "api_key": "your-api-key-here",
+       "language": "zh-CN",
+       "wake_word": "小星星",
+       "data_path": "./data/"
+     }
+     ```
+
+5. **`requirements.txt`**
+
+   ```
+   flask
+   requests
+   openai
+   speechrecognition
+   pyttsx3
+   ```
+
+   （部分库暂未使用，但为后续语音功能预留）
+
+6. **`.gitignore`**
+
+   ```
+   __pycache__/
+   *.log
+   *.wav
+   *.mp3
+   venv/
+   .env
+   data/logs/
+   ```
+
+---
+
+### ✨ **开发指导补充**
+
+* 所有模块应包含适度注释；
+* 每个函数需有 docstring；
+* 代码风格符合 PEP8；
+* 提供简单的 `simulate_dialogue()` 演示逻辑；
+* 项目完成后可直接在 Windows 上用：
+
+  ```bash
+  python main.py
+  ```
+
+  模拟对话流程。
+
+---
+
+在输出时请直接给出：
+
+* 文件目录结构；
+* 每个文件的完整代码内容；
+* 每个模块简短说明（作用 + 后期扩展点）。
+
+请在代码中保留 OPENAI_API_KEY 的读取逻辑，从 .env 文件中加载，不要在代码里直接写入 Key。
+示例：
+from dotenv import load_dotenv
+load_dotenv()
+api_key = os.getenv("OPENAI_API_KEY")
+我现在能预想到要是用的api包括TTS，STT和ai大模型的接口

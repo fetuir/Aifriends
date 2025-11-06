@@ -1,0 +1,14 @@
+{
+  "model_api": "openai",
+  "api_key": "your-api-key-here",
+  "language": "zh-CN",
+  "wake_word": "贾维斯",
+  "data_path": "./data/",
+  "mode": "voice",
+  "llm_provider": "deepseek",
+  "llm_model": "deepseek-chat",
+  "stt_provider": "iflytek",
+  "tts_provider": "iflytek",
+  "debug": true
+}
+

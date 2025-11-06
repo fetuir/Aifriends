@@ -1,0 +1,9 @@
+flask
+requests
+openai
+speechrecognition
+pyttsx3
+python-dotenv
+pyaudio
+websocket-client
+

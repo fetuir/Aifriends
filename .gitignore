@@ -1,0 +1,8 @@
+__pycache__/
+*.log
+*.wav
+*.mp3
+venv/
+.env
+data/logs/
+
